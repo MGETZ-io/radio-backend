@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tower FM Backend</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 0; }
+    header { background: #222; padding: 20px; text-align: center; }
+    header img { height: 50px; }
+    .container { max-width: 800px; margin: 20px auto; padding: 20px; background: #222; border-radius: 10px; }
+    .login, .dashboard { display: none; }
+    input, button { padding: 10px; margin: 5px 0; width: 100%; border-radius: 5px; border: none; }
+    button { background: #ff5722; color: #fff; cursor: pointer; }
+    .on-air { margin-top: 20px; text-align: center; }
+    .gruwo-buttons button { width: 32%; margin-right: 1%; }
+</style>
+</head>
+<body>
+<header>
+    <img src="https://cdn.discordapp.com/attachments/1357763593256308825/1408055957765750949/ChatGPT_Image_21._Aug._2025_13_50_54.png" alt="Tower FM Logo">
+</header>
+
+<div class="container">
+    <div class="login">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Benutzername">
+        <input type="password" id="password" placeholder="Passwort">
+        <button onclick="login()">Login</button>
+        <p id="login-msg"></p>
+    </div>
+
+    <div class="dashboard">
+        <h2>Dashboard</h2>
+        <div class="on-air">
+            <h3>On Air: <span id="on-air-status">Offline</span></h3>
+            <button onclick="toggleOnAir()">Toggle On Air</button>
+        </div>
+        <div class="gruwo-buttons">
+            <h3>GruWoBox-Steuerung</h3>
+            <button onclick="controlGruWo('gruesse')">Grüße</button>
+            <button onclick="controlGruWo('wuensche')">Wünsche</button>
+            <button onclick="controlGruWo('voicemails')">Voicemails</button>
+        </div>
+        <p id="gruwo-msg"></p>
+    </div>
+</div>
+
+<script>
+let users = [{username: 'Max', password: 'MC123!!', role: ['Radioleitung','DeeJay']}];
+let onAir = false;
+
+function login() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    const user = users.find(x => x.username === u && x.password === p);
+    if(user) {
+        document.querySelector('.login').style.display = 'none';
+        document.querySelector('.dashboard').style.display = 'block';
+    } else {
+        document.getElementById('login-msg').textContent = 'Benutzername oder Passwort falsch!';
+    }
+}
+
+function toggleOnAir() {
+    onAir = !onAir;
+    document.getElementById('on-air-status').textContent = onAir ? 'Online' : 'Offline';
+}
+
+function controlGruWo(type) {
+    alert(type.toUpperCase() + ' gesteuert! (Hier MySQL-Update einfügen)');
+}
+</script>
+</body>
+</html>
